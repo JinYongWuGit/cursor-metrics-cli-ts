@@ -1,0 +1,25 @@
+{
+  "name": "cursor-metrics-cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone CLI to display Cursor usage (status-bar parity + dashboard-like detail).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "cursor-usage": "./dist/cli.cjs"
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "dev": "node esbuild.config.mjs --watch",
+    "test": "node --test",
+    "package:bin": "npm run build && pkg dist/cli.cjs --targets node18-win-x64,node18-linux-x64 --output build/cursor-usage",
+    "package:win": "npm run build && pkg dist/cli.cjs --targets node18-win-x64 --output build/cursor-usage.exe",
+    "package:linux": "npm run build && pkg dist/cli.cjs --targets node18-linux-x64 --output build/cursor-usage"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.0",
+    "esbuild": "^0.28.1",
+    "pkg": "^5.8.1",
+    "typescript": "^5.7.0"
+  }
+}
